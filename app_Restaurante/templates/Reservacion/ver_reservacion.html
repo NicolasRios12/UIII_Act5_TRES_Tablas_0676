@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="card-title mb-0">
+            <i class="fas fa-list"></i> Lista de Reservaciones
+        </h4>
+        <a href="{% url 'agregar_reservacion' %}" class="btn btn-info">
+            <i class="fas fa-plus"></i> Agregar Reservación
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Personas</th>
+                        <th>Menús</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservacion in reservaciones %}
+                    <tr>
+                        <td>{{ reservacion.id }}</td>
+                        <td>{{ reservacion.nombre_cliente }}</td>
+                        <td>{{ reservacion.correo }}</td>
+                        <td>{{ reservacion.telefono }}</td>
+                        <td>{{ reservacion.fecha_reservacion }}</td>
+                        <td>{{ reservacion.hora }}</td>
+                        <td>{{ reservacion.numero_personas }}</td>
+                        <td>
+                            {% for menu in reservacion.menus.all %}
+                                <span class="badge bg-primary">{{ menu.nombre }}</span>
+                            {% empty %}
+                                <span class="text-muted">Sin menús</span>
+                            {% endfor %}
+                        </td>
+                        <td>
+                            <a href="{% url 'actualizar_reservacion' reservacion.id %}" class="btn btn-warning btn-sm">
+                                <i class="fas fa-edit"></i> Editar
+                            </a>
+                            <a href="{% url 'borrar_reservacion' reservacion.id %}" class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i> Borrar
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-center">No hay reservaciones registradas</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
